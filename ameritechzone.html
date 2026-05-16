@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AmeriTechZone — America's Technology Authority</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0A1628;--red:#E8291C;--gold:#F4A923;--light:#F6F4EF;--white:#FFFFFF;--muted:#6B7280;--border:rgba(10,22,40,0.12);}
+body{background:var(--light);font-family:'DM Sans',sans-serif;color:var(--navy);}
+nav{background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:56px;position:sticky;top:0;z-index:100;}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--white);letter-spacing:1px;}
+.logo span{color:var(--gold);}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-links a{color:rgba(255,255,255,0.75);font-size:13px;font-weight:500;text-decoration:none;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--red);color:var(--white);font-size:12px;font-weight:500;padding:7px 18px;border-radius:4px;text-decoration:none;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;}
+.ticker{background:var(--red);color:var(--white);font-size:12px;font-weight:500;padding:6px 0;overflow:hidden;white-space:nowrap;}
+.ticker-inner{display:inline-block;animation:ticker 32s linear infinite;}
+.ticker-inner span{margin-right:4rem;}
+@keyframes ticker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:0;max-width:1100px;margin:2rem auto;padding:0 1.5rem;}
+.hero-main{background:var(--white);border-radius:8px 0 0 8px;overflow:hidden;cursor:pointer;position:relative;}
+.hero-img-wrap{position:relative;height:340px;overflow:hidden;}
+.hero-img-wrap svg{position:absolute;top:0;left:0;width:100%;height:100%;}
+.hero-overlay{position:absolute;bottom:0;left:0;right:0;padding:1.75rem;}
+.badge{display:inline-block;background:var(--red);color:var(--white);font-size:10px;font-weight:600;padding:3px 10px;border-radius:3px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:800;color:var(--white);line-height:1.1;margin-bottom:8px;text-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.hero-meta{font-size:12px;color:rgba(255,255,255,0.65);display:flex;gap:12px;}
+.sidebar-articles{background:var(--navy);border-radius:0 8px 8px 0;display:flex;flex-direction:column;}
+.sidebar-head{color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:1rem 1.25rem 0.5rem;border-bottom:1px solid rgba(255,255,255,0.08);}
+.sidebar-item{padding:1rem 1.25rem;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:background 0.2s;}
+.sidebar-item:hover{background:rgba(255,255,255,0.05);}
+.s-badge{background:rgba(244,169,35,0.2);color:var(--gold);font-size:10px;padding:2px 8px;border-radius:3px;text-transform:uppercase;font-weight:600;letter-spacing:0.5px;display:inline-block;margin-bottom:5px;}
+.s-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:4px;}
+.s-meta{font-size:11px;color:rgba(255,255,255,0.4);}
+.section{max-width:1100px;margin:2rem auto;padding:0 1.5rem;}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+.section-title::before{content:'';width:4px;height:22px;background:var(--red);border-radius:2px;display:block;}
+.see-all{font-size:13px;color:var(--red);font-weight:500;text-decoration:none;cursor:pointer;}
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.article-card{background:var(--white);border-radius:8px;overflow:hidden;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+.article-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(10,22,40,0.12);}
+.ac-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:56px;}
+.ac-body{padding:1rem;}
+.ac-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+.ac-title{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;line-height:1.2;margin-bottom:6px;color:var(--navy);}
+.ac-excerpt{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+.ac-meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;}
+.ac-readmore{font-size:12px;font-weight:600;color:var(--red);text-decoration:none;}
+.product-section{background:var(--navy);padding:2.5rem 0;margin:2rem 0;}
+.product-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;margin-top:1.5rem;}
+.product-visual{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;height:320px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.2s;position:relative;overflow:hidden;}
+.product-visual:hover{border-color:var(--gold);}
+.product-click-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(244,169,35,0.9);color:var(--navy);font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:0.5px;white-space:nowrap;}
+.product-info{color:var(--white);}
+.product-label{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.product-name{font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:800;line-height:1.0;margin-bottom:4px;}
+.product-sub{font-size:15px;color:rgba(255,255,255,0.6);margin-bottom:16px;}
+.product-price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;}
+.product-price{font-size:32px;font-weight:700;color:var(--gold);}
+.product-old-price{font-size:18px;color:rgba(255,255,255,0.3);text-decoration:line-through;}
+.product-save{background:var(--red);color:var(--white);font-size:11px;font-weight:700;padding:3px 10px;border-radius:3px;}
+.product-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;}
+.spec-item{background:rgba(255,255,255,0.06);border-radius:6px;padding:8px 12px;}
+.spec-key{font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.5px;}
+.spec-val{font-size:13px;font-weight:500;color:var(--white);margin-top:2px;}
+.product-btns{display:flex;gap:10px;}
+.btn-primary{background:var(--red);color:var(--white);border:none;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;}
+.btn-primary:hover{background:#c41f14;}
+.btn-secondary{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.25);padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);}
+.modal-bg{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,22,40,0.88);z-index:999;align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--white);border-radius:12px;max-width:720px;width:92%;max-height:88vh;overflow-y:auto;position:relative;}
+.modal-header{background:var(--navy);padding:1.5rem;border-radius:12px 12px 0 0;display:flex;align-items:flex-start;justify-content:space-between;}
+.modal-close{background:rgba(255,255,255,0.1);border:none;color:var(--white);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.modal-body{padding:1.5rem;}
+.modal-img-zone{background:#f0f0f0;border-radius:8px;height:200px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;}
+.modal-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem;}
+.modal-spec{background:#f6f4ef;border-radius:6px;padding:10px 14px;}
+.modal-spec-k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;}
+.modal-spec-v{font-size:14px;font-weight:600;color:var(--navy);margin-top:2px;}
+.modal-desc{font-size:14px;line-height:1.6;color:var(--muted);margin-bottom:1.25rem;}
+.modal-pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem;}
+.pros{background:#eaf3de;border-radius:8px;padding:1rem;}
+.cons{background:#fcebeb;border-radius:8px;padding:1rem;}
+.pros h4{color:#3B6D11;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;}
+.cons h4{color:#A32D2D;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;}
+.pros li,.cons li{font-size:13px;margin-left:1rem;margin-bottom:4px;line-height:1.4;}
+.pros li{color:#3B6D11;}
+.cons li{color:#A32D2D;}
+.modal-verdict{background:var(--navy);color:var(--white);border-radius:8px;padding:1rem 1.25rem;display:flex;align-items:center;gap:12px;margin-bottom:1rem;}
+.verdict-score{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:800;color:var(--gold);}
+.verdict-text{font-size:13px;line-height:1.5;color:rgba(255,255,255,0.75);}
+.modal-buy-row{display:flex;gap:10px;}
+.newsletter{background:var(--gold);padding:2rem 2.5rem;max-width:1100px;margin:2rem auto;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.nl-text h3{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--navy);}
+.nl-text p{font-size:13px;color:rgba(10,22,40,0.7);margin-top:4px;}
+.nl-form{display:flex;gap:8px;}
+.nl-input{padding:10px 16px;border:none;border-radius:6px;font-size:14px;width:240px;font-family:'DM Sans',sans-serif;}
+.nl-btn{background:var(--navy);color:var(--white);border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
+footer{background:var(--navy);color:rgba(255,255,255,0.45);text-align:center;font-size:12px;padding:1.75rem;margin-top:2rem;}
+footer strong{color:var(--gold);}
+.article-modal-bg{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,22,40,0.88);z-index:998;align-items:flex-start;justify-content:center;overflow-y:auto;padding:2rem 1rem;}
+.article-modal-bg.open{display:flex;}
+.article-modal{background:var(--white);border-radius:12px;max-width:740px;width:100%;margin:auto;}
+.am-hero{background:linear-gradient(135deg,#0A1628 0%,#1a3a6e 100%);padding:2rem;border-radius:12px 12px 0 0;position:relative;}
+.am-close{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,0.15);border:none;color:var(--white);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;}
+.am-body{padding:1.5rem 2rem 2rem;}
+.am-body p{font-family:'Source Serif 4',serif;font-size:15px;line-height:1.75;color:#374151;margin-bottom:1rem;}
+.am-body h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--navy);margin:1.25rem 0 0.5rem;}
+.am-nav{display:flex;justify-content:space-between;border-top:1px solid var(--border);padding:1rem 2rem 1.5rem;}
+.am-nav-btn{font-size:13px;font-weight:600;color:var(--red);cursor:pointer;background:none;border:none;display:flex;align-items:center;gap:4px;}
+.am-nav-btn:disabled{color:var(--muted);cursor:default;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Ameri<span>Tech</span>Zone</div>
+  <div class="nav-links">
+    <a onclick="filterSection('all')">Home</a>
+    <a onclick="filterSection('Computers')">Computers</a>
+    <a onclick="filterSection('Electronics')">Electronics</a>
+    <a onclick="filterSection('Gaming')">Gaming</a>
+    <a onclick="filterSection('AI')">AI &amp; Software</a>
+    <a onclick="filterSection('Reviews')">Reviews</a>
+  </div>
+  <a class="nav-cta">Subscribe Free</a>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>🔴 BREAKING: Apple M4 Ultra chips hit retail — benchmarks beat the competition</span>
+    <span>⚡ NVIDIA RTX 5090 Ti full review: is 32GB VRAM enough for 4K 240fps?</span>
+    <span>🇺🇸 Best Buy Memorial Day sale — up to 40% off laptops and TVs</span>
+    <span>🤖 OpenAI GPT-5 now live in Microsoft 365 for business users</span>
+    <span>🎮 PlayStation 6 confirmed for Holiday 2026 — expected at $599</span>
+    <span>📱 Samsung Galaxy S26 Ultra hands-on: 200MP camera tested in NYC</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-main" onclick="openArticle(0)">
+    <div class="hero-img-wrap">
+      <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
+        <rect width="760" height="340" fill="#0A1628"/>
+        <circle cx="620" cy="70" r="200" fill="#1a3a6e" opacity="0.45"/>
+        <circle cx="80" cy="300" r="120" fill="#E8291C" opacity="0.12"/>
+        <!-- laptop body -->
+        <rect x="200" y="70" width="360" height="220" rx="10" fill="#142040" stroke="#2a4a8e" stroke-width="1.5"/>
+        <rect x="214" y="84" width="332" height="192" rx="5" fill="#0d1f3c"/>
+        <!-- screen glow -->
+        <rect x="216" y="86" width="328" height="188" rx="4" fill="#0d2550"/>
+        <!-- code lines -->
+        <rect x="234" y="102" width="120" height="5" rx="2" fill="#F4A923" opacity="0.9"/>
+        <rect x="234" y="114" width="72" height="4" rx="2" fill="#5DCAA5" opacity="0.75"/>
+        <rect x="244" y="124" width="95" height="4" rx="2" fill="#7F77DD" opacity="0.7"/>
+        <rect x="244" y="134" width="60" height="4" rx="2" fill="#5DCAA5" opacity="0.65"/>
+        <rect x="234" y="146" width="105" height="4" rx="2" fill="#F4A923" opacity="0.7"/>
+        <rect x="244" y="156" width="80" height="4" rx="2" fill="#85B7EB" opacity="0.7"/>
+        <rect x="234" y="168" width="50" height="4" rx="2" fill="#F0997B" opacity="0.7"/>
+        <rect x="244" y="178" width="90" height="4" rx="2" fill="#5DCAA5" opacity="0.6"/>
+        <!-- chip visual right side -->
+        <rect x="390" y="92" width="136" height="136" rx="8" fill="#0A1628" stroke="#F4A923" stroke-width="1"/>
+        <rect x="408" y="110" width="100" height="100" rx="4" fill="#142040"/>
+        <text x="458" y="162" text-anchor="middle" fill="#F4A923" font-size="12" font-family="monospace" font-weight="bold">AI CORE</text>
+        <text x="458" y="178" text-anchor="middle" fill="#5DCAA5" font-size="9" font-family="monospace">M4 ULTRA</text>
+        <!-- chip pins -->
+        <rect x="376" y="118" width="10" height="4" rx="1" fill="#F4A923" opacity="0.6"/>
+        <rect x="376" y="130" width="10" height="4" rx="1" fill="#F4A923" opacity="0.6"/>
+        <rect x="376" y="142" width="10" height="4" rx="1" fill="#F4A923" opacity="0.6"/>
+        <rect x="376" y="154" width="10" height="4" rx="1" fill="#F4A923" opacity="0.6"/>
+        <rect x="528" y="118" width="10" height="4" rx="1" fill="#F4A923" opacity="0.6"/>
+        <rect x="528" y="130" width="10" height="4" rx="1" fill="#F4A923" opacity="0.6"/>
+        <rect x="528" y="142" width="10" height="4" rx="1" fill="#F4A923" opacity="0.6"/>
+        <!-- base -->
+        <rect x="160" y="292" width="440" height="16" rx="5" fill="#1a2d4e"/>
+        <!-- gradient overlay -->
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="25%" stop-color="transparent"/>
+            <stop offset="100%" stop-color="#0A1628" stop-opacity="0.96"/>
+          </linearGradient>
+        </defs>
+        <rect width="760" height="340" fill="url(#hg)"/>
+      </svg>
+      <div class="hero-overlay">
+        <div class="badge">🖥️ Cover Story</div>
+        <div class="hero-title">Apple M4 Ultra Reviewed:<br>America's Most Powerful Consumer Chip</div>
+        <div class="hero-meta">
+          <span>By James Carter</span>
+          <span>May 14, 2026</span>
+          <span>⏱ 9 min read</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-articles">
+    <div class="sidebar-head">Also Trending</div>
+    <div class="sidebar-item" onclick="openArticle(1)">
+      <div class="s-badge">Gaming</div>
+      <div class="s-title">RTX 5090 Ti — 4K 240fps Is Finally Real</div>
+      <div class="s-meta">May 13 · 7 min read</div>
+    </div>
+    <div class="sidebar-item" onclick="openArticle(2)">
+      <div class="s-badge">AI</div>
+      <div class="s-title">GPT-5 in Microsoft 365: What Changes for Your Work</div>
+      <div class="s-meta">May 12 · 5 min read</div>
+    </div>
+    <div class="sidebar-item" onclick="openArticle(3)">
+      <div class="s-badge">Electronics</div>
+      <div class="s-title">Samsung 98" MicroLED: Too Big or Just Right?</div>
+      <div class="s-meta">May 11 · 6 min read</div>
+    </div>
+    <div class="sidebar-item" onclick="openArticle(4)">
+      <div class="s-badge">Computers</div>
+      <div class="s-title">Best Laptops Under $1,000 — Summer 2026 Guide</div>
+      <div class="s-meta">May 10 · 8 min read</div>
+    </div>
+    <div class="sidebar-item" onclick="openArticle(5)">
+      <div class="s-badge">Reviews</div>
+      <div class="s-title">Sony WH-1000XM6: King of ANC Keeps Its Crown</div>
+      <div class="s-meta">May 9 · 6 min read</div>
+    </div>
+  </div>
+</div>
+
+<!-- LATEST ARTICLES -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-title">Latest Articles</div>
+    <a class="see-all" href="#">See all articles →</a>
+  </div>
+  <div class="article-grid" id="articles-grid"></div>
+</div>
+
+<!-- FEATURED PRODUCT -->
+<div class="product-section">
+  <div class="product-inner">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="background:var(--red);width:4px;height:22px;border-radius:2px;display:block;"></span>
+      <span style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--white);">Product Spotlight</span>
+    </div>
+    <div class="product-grid">
+      <div class="product-visual" onclick="openProductModal()">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:85%;">
+          <rect x="30" y="30" width="340" height="205" rx="12" fill="#1C1C1E" stroke="#3a3a3c" stroke-width="1.5"/>
+          <rect x="44" y="44" width="312" height="178" rx="5" fill="#000011"/>
+          <text x="200" y="118" text-anchor="middle" fill="#F4A923" font-size="13" font-family="monospace" font-weight="bold">MacBook Pro 16"</text>
+          <text x="200" y="138" text-anchor="middle" fill="#5DCAA5" font-size="10" font-family="monospace">M4 Pro · 48GB · 1TB SSD</text>
+          <circle cx="200" cy="168" r="18" fill="none" stroke="#F4A923" stroke-width="1.5"/>
+          <text x="200" y="173" text-anchor="middle" fill="#F4A923" font-size="11" font-family="monospace">⌘</text>
+          <rect x="178" y="44" width="44" height="10" rx="5" fill="#1C1C1E"/>
+          <rect x="14" y="238" width="372" height="18" rx="6" fill="#2C2C2E"/>
+          <rect x="148" y="234" width="104" height="8" rx="4" fill="#1C1C1E"/>
+        </svg>
+        <div class="product-click-hint">Click image for full specs &amp; review</div>
+      </div>
+      <div class="product-info">
+        <div class="product-label">⭐ Editor's Choice 2026</div>
+        <div class="product-name">MacBook Pro 16"<br>M4 Pro</div>
+        <div class="product-sub">The benchmark-breaking powerhouse for creators &amp; engineers</div>
+        <div class="product-price-row">
+          <div class="product-price">$2,399</div>
+          <div class="product-old-price">$2,699</div>
+          <div class="product-save">SAVE $300</div>
+        </div>
+        <div class="product-specs">
+          <div class="spec-item"><div class="spec-key">Chip</div><div class="spec-val">Apple M4 Pro</div></div>
+          <div class="spec-item"><div class="spec-key">RAM</div><div class="spec-val">48 GB Unified</div></div>
+          <div class="spec-item"><div class="spec-key">Storage</div><div class="spec-val">1 TB NVMe SSD</div></div>
+          <div class="spec-item"><div class="spec-key">Display</div><div class="spec-val">16.2" Liquid Retina XDR</div></div>
+          <div class="spec-item"><div class="spec-key">Battery</div><div class="spec-val">Up to 22 hrs</div></div>
+          <div class="spec-item"><div class="spec-key">Rating</div><div class="spec-val" style="color:var(--gold);">9.4 / 10 ⭐</div></div>
+        </div>
+        <div class="product-btns">
+          <button class="btn-primary" onclick="openProductModal()">Full Review &amp; Specs</button>
+          <button class="btn-secondary">Check Best Price →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUYING GUIDES -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-title">Buying Guides</div>
+    <a class="see-all" href="#">See all guides →</a>
+  </div>
+  <div class="article-grid" id="guides-grid"></div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter" style="margin:2rem 1.5rem;">
+  <div class="nl-text">
+    <h3>🇺🇸 Stay ahead of the tech curve</h3>
+    <p>Join 180,000+ American readers — free weekly digest every Tuesday</p>
+  </div>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com"/>
+    <button class="nl-btn">Subscribe Free</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 <strong>AmeriTechZone</strong> &nbsp;·&nbsp; America's Technology Authority &nbsp;·&nbsp; About &nbsp;·&nbsp; Contact &nbsp;·&nbsp; Privacy Policy &nbsp;·&nbsp; Advertise With Us
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-bg" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="badge">Editor's Choice · 9.4 / 10</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:white;margin-top:4px;">MacBook Pro 16" M4 Pro</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:3px;">Full Review — Published May 14, 2026 · By James Carter</div>
+      </div>
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-img-zone">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:300px;">
+          <rect x="18" y="10" width="364" height="158" rx="10" fill="#1C1C1E" stroke="#3a3a3c" stroke-width="1.5"/>
+          <rect x="30" y="22" width="340" height="132" rx="5" fill="#000011"/>
+          <text x="200" y="82" text-anchor="middle" fill="#F4A923" font-size="14" font-family="monospace" font-weight="bold">MacBook Pro 16"</text>
+          <text x="200" y="102" text-anchor="middle" fill="#5DCAA5" font-size="10" font-family="monospace">M4 Pro · 48GB RAM · 1TB SSD</text>
+          <rect x="172" y="22" width="56" height="8" rx="4" fill="#1C1C1E"/>
+          <rect x="10" y="170" width="380" height="18" rx="6" fill="#2C2C2E"/>
+        </svg>
+      </div>
+      <div class="modal-meta-grid">
+        <div class="modal-spec"><div class="modal-spec-k">Processor</div><div class="modal-spec-v">Apple M4 Pro (14-core CPU, 20-core GPU)</div></div>
+        <div class="modal-spec"><div class="modal-spec-k">Memory</div><div class="modal-spec-v">48 GB Unified Memory</div></div>
+        <div class="modal-spec"><div class="modal-spec-k">Storage</div><div class="modal-spec-v">1 TB SSD (7.4 GB/s read)</div></div>
+        <div class="modal-spec"><div class="modal-spec-k">Display</div><div class="modal-spec-v">16.2" Liquid Retina XDR, 120Hz ProMotion</div></div>
+        <div class="modal-spec"><div class="modal-spec-k">Battery</div><div class="modal-spec-v">Up to 22 hours video playback</div></div>
+        <div class="modal-spec"><div class="modal-spec-k">Ports</div><div class="modal-spec-v">3× Thunderbolt 5, HDMI 2.1, SD, MagSafe 3</div></div>
+        <div class="modal-spec"><div class="modal-spec-k">Weight</div><div class="modal-spec-v">4.7 lbs (2.14 kg)</div></div>
+        <div class="modal-spec"><div class="modal-spec-k">Price (May 2026)</div><div class="modal-spec-v" style="color:#E8291C;font-size:16px;">$2,399 (was $2,699)</div></div>
+      </div>
+      <p class="modal-desc">Apple's MacBook Pro 16" with M4 Pro is the most capable laptop available in America today. We put it through three weeks of real-world testing — 4K video editing in Final Cut Pro, running local AI models, and compiling large Xcode projects. It demolished every benchmark while staying whisper-quiet and delivering over 18 hours of real-world battery life in our mixed-use tests. The new Thunderbolt 5 ports finally future-proof external storage and display connectivity.</p>
+      <div class="modal-pros-cons">
+        <div class="pros">
+          <h4>✅ What We Love</h4>
+          <ul>
+            <li>Fastest laptop CPU in its class by far</li>
+            <li>Industry-leading 18–22 hr battery life</li>
+            <li>Stunning 120Hz Liquid Retina XDR display</li>
+            <li>Thunderbolt 5 future-proofs connectivity</li>
+            <li>macOS Sequoia AI features genuinely useful</li>
+            <li>Whisper-quiet even under heavy load</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>❌ Watch Out For</h4>
+          <ul>
+            <li>Premium price — starts at $2,399</li>
+            <li>RAM upgrades add $200–$400 at purchase</li>
+            <li>No dedicated GPU option for Windows users</li>
+            <li>No 5G cellular option</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-verdict">
+        <div class="verdict-score">9.4</div>
+        <div>
+          <div style="font-weight:600;color:white;font-size:15px;margin-bottom:4px;">AmeriTechZone Verdict: Outstanding</div>
+          <div class="verdict-text">The MacBook Pro 16" M4 Pro is the laptop that American professionals and power users have been waiting for. If your budget stretches to $2,399, this is the last laptop you'll need for at least five years. An easy recommendation for creators, engineers, and anyone demanding the absolute best.</div>
+        </div>
+      </div>
+      <div class="modal-buy-row">
+        <a href="https://www.apple.com/macbook-pro/" target="_blank" style="flex:1;"><button class="btn-primary" style="width:100%;">Buy at Apple.com — $2,399</button></a>
+        <a href="https://www.bestbuy.com" target="_blank" style="flex:1;"><button class="btn-secondary" style="width:100%;">Check Best Buy Price →</button></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE MODAL -->
+<div class="article-modal-bg" id="articleModal">
+  <div class="article-modal">
+    <div class="am-hero" id="am-hero">
+      <button class="am-close" onclick="closeArticleModal()">✕</button>
+      <div class="badge" id="am-badge"></div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;color:white;line-height:1.1;margin-top:6px;" id="am-title"></div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:8px;display:flex;gap:14px;" id="am-meta"></div>
+    </div>
+    <div class="am-body" id="am-body"></div>
+    <div class="am-nav">
+      <button class="am-nav-btn" id="prev-btn" onclick="navArticle(-1)">← Previous</button>
+      <button class="am-nav-btn" onclick="closeArticleModal()">← Back to AmeriTechZone</button>
+      <button class="am-nav-btn" id="next-btn" onclick="navArticle(1)">Next Article →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const articles=[
+  {badge:"Cover Story",cat:"Computers",title:"Apple M4 Ultra Reviewed: America's New Most Powerful Consumer Chip",author:"James Carter",date:"May 14, 2026",time:"9 min read",bg:"#0A2060",icon:"💻",
+   excerpt:"Benchmarks that once required a workstation — now in a desktop Mac. We test real-world performance for creators and engineers.",
+   body:`<p>Apple's M4 Ultra is not just a chip — it is a statement. After two weeks of benchmarks, 4K video renders, and compiling million-line codebases, AmeriTechZone is ready to call it: the most powerful processor ever shipped inside a consumer Mac.</p>
+<h3>What changed from M3 Ultra?</h3>
+<p>The die-to-die interconnect bandwidth doubles to 800 GB/s. The neural engine now handles 38 trillion operations per second. For most Americans running Adobe Premiere or DaVinci Resolve, this translates to render times cut nearly in half compared to an M3 Ultra machine.</p>
+<h3>Real-world benchmark numbers</h3>
+<p>In our Cinebench 2024 multicore test, the M4 Ultra scored 1,843 — beating the previous Mac Studio by 34% and edging past Intel's flagship Core Ultra 9 285K desktop chip. It does all of this at half the power draw, which means the Mac Studio runs cool and near-silent all day.</p>
+<h3>Who should upgrade?</h3>
+<p>If you are a creative professional billing 3D work or editing 8K footage, this machine earns its price premium back within months of saved billable hours. For everyday American users, the M4 Pro in the MacBook Pro remains the sweet spot. The M4 Ultra is for professionals who need the very best and nothing less.</p>`},
+  {badge:"Gaming",cat:"Gaming",title:"NVIDIA RTX 5090 Ti — 4K 240fps Is Finally Real",author:"Priya Nair",date:"May 13, 2026",time:"7 min read",bg:"#0d260d",icon:"🎮",
+   excerpt:"DLSS 4 and Frame Generation 3 push the 5090 Ti into uncharted performance territory. We tested 12 games at full 4K.",
+   body:`<p>The RTX 5090 Ti is NVIDIA's most audacious GPU ever — 32 GB of GDDR7 memory, a 512-bit memory bus, and a starting price of $2,199. Three weeks of testing across 12 games at native 4K answers the only question that matters: does the hardware justify the price?</p>
+<h3>Gaming benchmarks — 4K native</h3>
+<p>With DLSS 4 Quality mode enabled, Cyberpunk 2077 at maximum ray tracing averaged 218 fps. Hogwarts Legacy hit 249 fps. Microsoft Flight Simulator 2024 — notoriously GPU-limited — ran at a smooth 147 fps average with ultra settings for the first time in our testing history.</p>
+<h3>Frame Generation 3.0 — what it actually means</h3>
+<p>NVIDIA's Multi Frame Generation can now generate three frames for every real rendered frame. At a 240 Hz display, this delivers motion smoothness beyond anything we have previously tested. With Reflex 2.0 enabled, input latency stays competitive even against lower-tier cards.</p>
+<h3>Our verdict for American gamers</h3>
+<p>If you own a 240 Hz 4K monitor and your budget allows, the RTX 5090 Ti is the only GPU that can truly feed it. For the vast majority of American gamers, the RTX 5080 at $1,099 is the smarter, more sensible buy — still exceptional performance at a price that does not require a second mortgage.</p>`},
+  {badge:"AI & Software",cat:"AI",title:"GPT-5 in Microsoft 365: What It Actually Changes for American Workers",author:"Maya Rodriguez",date:"May 12, 2026",time:"5 min read",bg:"#14143a",icon:"🤖",
+   excerpt:"From auto-drafting entire PowerPoint decks to real-time Excel data analysis, here is what is actually useful after one month of daily testing.",
+   body:`<p>Microsoft's integration of GPT-5 into its 365 suite has been rolling out across enterprise and consumer plans since April 2026. After one month of daily use across Word, Excel, PowerPoint, and Teams, here is what actually matters for American workers and small business owners.</p>
+<h3>Excel: the biggest winner by far</h3>
+<p>Copilot in Excel now understands plain-English queries about your own data. Asking "show me which regions underperformed Q1 targets and why" generates a pivot table, chart, and written summary in under ten seconds. For analysts and finance teams, this capability alone is worth the subscription upgrade cost.</p>
+<h3>Teams: meeting summaries reimagined</h3>
+<p>GPT-5 transcription is dramatically more accurate than its predecessor, handling regional American accents and crosstalk reliably. Action items are automatically extracted and pinned to the meeting record. In our testing across thirty meetings, 80% of AI-generated action items were accurate without requiring editing.</p>
+<h3>Pricing for American consumers and businesses</h3>
+<p>Microsoft 365 Copilot adds $30 per user per month to business plans. For individual consumers, Personal and Family plans at $9.99 and $12.99 per month now include basic Copilot features — a genuine value proposition given the capability improvement over last year's version.</p>`},
+  {badge:"Electronics",cat:"Electronics",title:"Samsung 98\" MicroLED TV: Too Big, or the Future of American Living Rooms?",author:"Derek Thompson",date:"May 11, 2026",time:"6 min read",bg:"#280808",icon:"📺",
+   excerpt:"Samsung's 98-inch MicroLED goes head to head with laser projectors for the ultimate American home theater experience.",
+   body:`<p>At 98 inches diagonal, Samsung's flagship MicroLED panel dominates any wall it occupies. But does a $39,999 television make sense for American consumers — even affluent ones — when a 4K laser projector can throw a 120-inch picture for a fraction of the price?</p>
+<h3>Picture quality — where MicroLED shines</h3>
+<p>MicroLED's self-emissive pixels produce blacks that rival OLED while hitting 4,000 nits peak brightness. In our side-by-side comparison against a Sony A95L 83" QD-OLED, the Samsung's advantage in daylight viewing was decisive. There is also no burn-in risk — a meaningful consideration for American sports fans who watch the same channel for hours daily.</p>
+<h3>The 8K question no one is ready for</h3>
+<p>Native 8K content remains practically nonexistent in the United States. Samsung's AI upscaler closes the gap impressively, though careful viewers will notice processing artifacts on fine detail. For sports, the 144 Hz panel with AI Motion Enhancer delivers the best live-sports viewing experience we have ever tested at any price.</p>
+<h3>Is it worth $39,999?</h3>
+<p>For custom home theater builds and commercial spaces, yes absolutely. For most American households, the smarter play is to wait for MicroLED to reach the 75–85 inch range at $8,000–$12,000, which we expect by 2028 based on current production cost trajectories.</p>`},
+  {badge:"Computers",cat:"Computers",title:"Best Laptops Under $1,000 in 2026 — Complete Summer Guide",author:"James Carter",date:"May 10, 2026",time:"8 min read",bg:"#081830",icon:"🖥️",
+   excerpt:"We tested 14 laptops over six weeks to bring you the definitive picks for students, remote workers, and everyday American users.",
+   body:`<p>Finding a great laptop under $1,000 in 2026 is genuinely easier than ever — and paradoxically harder to choose. We spent six weeks testing 14 laptops across Windows, macOS, and ChromeOS to narrow it down to the five that AmeriTechZone recommends without hesitation.</p>
+<h3>Best overall: MacBook Air M3 — $999</h3>
+<p>Still the benchmark for thin-and-light laptops. Eighteen-hour battery life, a brilliant 13.6-inch display, and macOS Sequoia's AI features make it the clear top choice for American students and professionals who want reliability above all else. Widely available at Apple stores and Best Buy nationwide.</p>
+<h3>Best Windows laptop: Dell XPS 13 Plus — $949</h3>
+<p>Intel Core Ultra 7 258V processor, 32 GB LPDDR5 RAM, and a stunning 2.8K OLED display make this the most impressive Windows ultrabook we tested. Dell's build quality has improved dramatically over the past two generations. Only gripe: limited ports — budget for a USB-C hub.</p>
+<h3>Best budget pick for American students: Lenovo IdeaPad Slim 5 — $649</h3>
+<p>AMD Ryzen 7 8845HS, 16 GB RAM, 512 GB SSD, and a surprisingly capable 1080p IPS display. For students and remote workers who need reliable performance without breaking the bank, this is the pick. Lenovo's US warranty support has been reliable in our multi-year experience testing their products.</p>`},
+  {badge:"Reviews",cat:"Reviews",title:"Sony WH-1000XM6 Headphones: The King of ANC Keeps Its Crown",author:"Priya Nair",date:"May 9, 2026",time:"6 min read",bg:"#180a28",icon:"🎧",
+   excerpt:"Sony's sixth-generation noise-canceling headphones raise the bar with adaptive spatial audio and 36-hour battery life.",
+   body:`<p>Sony's WH-1000XM series has dominated the active noise cancellation headphone market for years. The XM6 does not reinvent the formula — it perfects it in every dimension that matters to American commuters, travelers, and office workers.</p>
+<h3>Noise cancellation — tested on real flights</h3>
+<p>We tested across three transcontinental United Airlines flights and two full days in a busy Manhattan open-plan office. The XM6's new eight-microphone array reduces broadband noise more completely than any headphone we have tested — including Bose QC Ultra and Apple AirPods Max. Engine drone on a long-haul flight essentially disappears.</p>
+<h3>Sound quality for music lovers</h3>
+<p>Sony's new 40 mm carbon fiber driver delivers tight, extended bass without bleed into the midrange. Vocals are natural and detailed. Hi-Res Audio via LDAC still sounds dramatically better than standard Bluetooth — meaningful for American audiophiles with FLAC libraries or Apple Music Lossless subscriptions.</p>
+<h3>Battery life and price</h3>
+<p>Thirty-six hours with ANC active, and a five-minute quick charge delivers three hours of playback for Americans always rushing out the door. At $349 — fifty dollars less than AirPods Max — the XM6 is our top headphone recommendation for the vast majority of American buyers, regardless of platform preference.</p>`}
+];
+
+const guides=[
+  {badge:"Buying Guide",cat:"Computers",title:"Best Gaming Desktop PCs 2026 — Build vs. Buy: The Definitive Guide",author:"Derek Thompson",date:"May 8, 2026",time:"10 min read",bg:"#0d1f0d",icon:"🖥️",
+   excerpt:"We compare 8 pre-built gaming desktops against custom builds at the same price points to settle the debate once and for all.",
+   body:`<p>The age-old question for American PC gamers: build your own rig or buy pre-built? In 2026, the answer is more nuanced than ever before, and it depends heavily on your budget and how you value your time.</p>
+<h3>Pre-built advantages in 2026</h3>
+<p>With GPU prices stabilizing and all-in-ones like the Alienware Aurora R16 offering solid value at $1,799 (RTX 5080, Core i9-14900KF, 32 GB RAM), pre-built systems have become genuinely competitive. Warranty support, same-day availability at Best Buy and Micro Center, and zero build risk are meaningful advantages for busy American professionals.</p>
+<h3>Where custom builds still win</h3>
+<p>At the $1,500 price point, a custom build with a Ryzen 9 9900X, RTX 5080, 32 GB DDR5, and a 2 TB NVMe drive delivers roughly 15% better performance than pre-built equivalents at the same price. The savings come from timing component purchases at Micro Center weekly sales and Newegg deal events — patience is rewarded.</p>`},
+  {badge:"Buying Guide",cat:"Electronics",title:"Best Smart Home Devices 2026 — The Complete American Buyer's Guide",author:"Maya Rodriguez",date:"May 7, 2026",time:"9 min read",bg:"#1a1500",icon:"🏠",
+   excerpt:"From smart thermostats to AI security cameras, we rank the best products for American homes across all price ranges.",
+   body:`<p>Smart home technology has crossed a critical threshold in 2026: it actually works reliably and without constant troubleshooting. After years of fragmented ecosystems, Matter 1.3 and Thread have finally delivered real interoperability. Here is what to buy and what to skip.</p>
+<h3>Best smart thermostat: Google Nest Learning Thermostat 5 — $249</h3>
+<p>The new radar-based occupancy sensing eliminates the need for a complex schedule setup. Our testers in Austin, Texas and Chicago, Illinois reported an average 23% reduction in heating and cooling costs over 90 days. Works with Amazon Alexa, Google Home, and Apple HomeKit out of the box.</p>
+<h3>Best security camera: Arlo Ultra 4K — $199 per camera</h3>
+<p>Color night vision, a 180-degree field of view, and local storage via USB mean you are not locked into a mandatory subscription. For American homeowners concerned about privacy and data ownership, this is the system we recommend above all competitors in 2026.</p>`},
+  {badge:"Buying Guide",cat:"Electronics",title:"Best Wireless Earbuds 2026: We Tested 22 Pairs — Here Are the Winners",author:"Priya Nair",date:"May 6, 2026",time:"7 min read",bg:"#1a0a1a",icon:"🎵",
+   excerpt:"AirPods Pro 3, Galaxy Buds 3 Pro, and Sony WF-1000XM6 go head to head in our most comprehensive earbud roundup.",
+   body:`<p>Wireless earbuds in 2026 have become a daily essential for most Americans. After testing 22 pairs across two months — on public transit, during workouts, at desks, and on flights — here are the pairs that genuinely deserve space in your ears.</p>
+<h3>Best overall: Apple AirPods Pro 3 — $249</h3>
+<p>Lossless audio over Bluetooth LE Audio, significantly improved ANC, and a health-monitoring chip that tracks heart rate made the AirPods Pro 3 our overall winner for iPhone users. Spatial Audio with dynamic head tracking remains the most immersive audio experience available in any earbud form factor.</p>
+<h3>Best Android earbuds: Samsung Galaxy Buds 3 Pro — $229</h3>
+<p>The iconic blade design returns, now slimmer and more comfortable. Galaxy AI features work seamlessly on Samsung phones — real-time translation, live interpreter mode, and note-taking during phone calls are genuinely useful capabilities for American business travelers who deal with international clients.</p>`}
+];
+
+let curArr=articles, curIdx=0;
+
+function renderAll(){
+  const bg=['#0A2060','#0d260d','#14143a','#280808','#081830','#180a28'];
+  document.getElementById('articles-grid').innerHTML=articles.map((a,i)=>`
+    <div class="article-card" onclick="openArticle(${i})">
+      <div class="ac-img" style="background:${bg[i]}">${a.icon}</div>
+      <div class="ac-body">
+        <span class="ac-badge" style="background:#e6f1fb;color:#1a3a6e">${a.badge}</span>
+        <div class="ac-title">${a.title}</div>
+        <div class="ac-excerpt">${a.excerpt}</div>
+        <div class="ac-meta"><span>${a.author} · ${a.date}</span><a class="ac-readmore">Read more →</a></div>
+      </div>
+    </div>`).join('');
+  const gbg=['#0d1f0d','#1a1500','#1a0a1a'];
+  document.getElementById('guides-grid').innerHTML=guides.map((a,i)=>`
+    <div class="article-card" onclick="openGuide(${i})">
+      <div class="ac-img" style="background:${gbg[i]}">${a.icon}</div>
+      <div class="ac-body">
+        <span class="ac-badge" style="background:#fff3cd;color:#854f00">${a.badge}</span>
+        <div class="ac-title">${a.title}</div>
+        <div class="ac-excerpt">${a.excerpt}</div>
+        <div class="ac-meta"><span>${a.author} · ${a.date}</span><a class="ac-readmore">Read guide →</a></div>
+      </div>
+    </div>`).join('');
+}
+
+function openArticle(i){curArr=articles;curIdx=i;showModal(articles[i],i,articles.length);}
+function openGuide(i){curArr=guides;curIdx=i;showModal(guides[i],i,guides.length);}
+
+function showModal(a,i,len){
+  document.getElementById('am-badge').textContent=a.badge;
+  document.getElementById('am-title').textContent=a.title;
+  document.getElementById('am-meta').innerHTML=`<span>By ${a.author}</span><span>${a.date}</span><span>⏱ ${a.time}</span>`;
+  document.getElementById('am-hero').style.background=`linear-gradient(135deg,${a.bg} 0%,#0A1628 100%)`;
+  document.getElementById('am-body').innerHTML=a.body;
+  const pb=document.getElementById('prev-btn'),nb=document.getElementById('next-btn');
+  pb.disabled=i===0; nb.disabled=i===len-1;
+  document.getElementById('articleModal').classList.add('open');
+  document.querySelector('.article-modal').scrollTop=0;
+}
+
+function navArticle(d){const ni=curIdx+d;if(ni>=0&&ni<curArr.length){curIdx=ni;showModal(curArr[ni],ni,curArr.length);}}
+function closeArticleModal(){document.getElementById('articleModal').classList.remove('open');}
+function openProductModal(){document.getElementById('productModal').classList.add('open');}
+function closeProductModal(){document.getElementById('productModal').classList.remove('open');}
+
+function filterSection(cat){
+  if(cat==='all'){renderAll();return;}
+  const f=articles.filter(a=>a.cat===cat);
+  document.getElementById('articles-grid').innerHTML=f.length?f.map((a,i)=>`
+    <div class="article-card" onclick="openArticle(articles.findIndex(x=>x.title===a.title))">
+      <div class="ac-img" style="background:${a.bg}">${a.icon}</div>
+      <div class="ac-body">
+        <span class="ac-badge" style="background:#e6f1fb;color:#1a3a6e">${a.badge}</span>
+        <div class="ac-title">${a.title}</div>
+        <div class="ac-excerpt">${a.excerpt}</div>
+        <div class="ac-meta"><span>${a.author} · ${a.date}</span><a class="ac-readmore">Read more →</a></div>
+      </div>
+    </div>`).join(''):`<p style="padding:1rem;color:#6B7280;grid-column:1/-1">No articles found in this category yet.</p>`;
+}
+
+document.getElementById('productModal').addEventListener('click',function(e){if(e.target===this)closeProductModal();});
+document.getElementById('articleModal').addEventListener('click',function(e){if(e.target===this)closeArticleModal();});
+
+renderAll();
+</script>
+</body>
+</html>
